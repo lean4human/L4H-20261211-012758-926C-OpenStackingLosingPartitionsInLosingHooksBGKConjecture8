@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-012758-926C-OpenStackingLosingPartitionsInLosingHooksBGKConjecture8",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "CRIM, $\\mathcal P$, hooks $[c,1^{r-1}]$ and stacks $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ as in the hook-stacking result. Open question: for all $c,r\\ge1$ and partitions $\\mu$ with $k\\le r-1$ and $\\mu_1+1\\le c$, if $[c,1^{r-1}]\\in\\mathcal P$ and $\\mu\\in\\mathcal P$, is the stack always in $\\mathcal P$, with no bound on rows or columns?",
+          "title": "Open: stacking losing partitions in losing hooks (BGK Conjecture 8)",
+          "value": "A general proof would make the row-removal winning-move argument of BGK Observation 2 unconditional.\n\nKnown: true when the stack has at most four rows or columns. Open: the general case."
+        },
+        "zh": {
+          "statement": "CRIM、$\\mathcal P$、钩形 $[c,1^{r-1}]$ 与叠加 $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ 同钩形叠加结果。开放问题：对所有 $c,r\\ge1$ 及满足 $k\\le r-1$、$\\mu_1+1\\le c$ 的分拆 $\\mu$，若 $[c,1^{r-1}]\\in\\mathcal P$ 且 $\\mu\\in\\mathcal P$，叠加分拆是否总属于 $\\mathcal P$（行列数无上界）？",
+          "title": "未解决：必败分拆叠入必败钩形（BGK 猜想8）",
+          "value": "一般性证明将使 BGK 观察2中的删行必胜着法论证不再依赖假设。\n\n已知：叠加分拆至多四行或四列时成立。未解决：一般情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 408–409, 319–320",
+        "path": "README.md",
+        "prior_credit": "Conjecture 8 of Bašić–Gottlieb–Krnc (2026); the case of stacks with at most four rows or columns is proved in this note by Haobo Ma and Wenlin Zhang.",
+        "revision": "bc52e1406dd64b9459505dd6c03e58c6503f5817",
+        "sha256": "f08ee9f34da609205d465d0a4b8f4364a654397ffa1b1683e35aef4cfaf4bcc2"
+      },
+      "state": "preparing",
+      "target_digest": "3d3bad99b616805c8803936ef943a89830e104c0f8958c793eb46c228116bc8e"
+    }
+  }
 }
