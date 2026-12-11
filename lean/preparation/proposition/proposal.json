@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "CRIM, $\\mathcal P$, hooks $[c,1^{r-1}]$ and stacks $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ as in the hook-stacking result. Open question: for all $c,r\\ge1$ and partitions $\\mu$ with $k\\le r-1$ and $\\mu_1+1\\le c$, if $[c,1^{r-1}]\\in\\mathcal P$ and $\\mu\\in\\mathcal P$, is the stack always in $\\mathcal P$, with no bound on rows or columns?",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- CRIM (note.tex, Section 1): a position is a partition, encoded as a list of\n-- positive parts in nonincreasing order. A move deletes one row (a part) or one\n-- column of the Young diagram and joins the remaining pieces.\n\n-- Deletion of column `j` (1-indexed): every row of length at least `j` loses\n-- one cell; rows that become empty are discarded.\ndef crimColDel (l : List ℕ) (j : ℕ) : List ℕ :=\n  (l.map fun x => if j ≤ x then x - 1 else x).filter (fun x => x ≠ 0)\n\n-- All followers: delete any row, or delete any column `1 ≤ j ≤ λ₁`.\ndef crimFollowers (l : List ℕ) : List (List ℕ) :=\n  ((List.range l.length).map fun i => l.eraseIdx i) ++\n  ((List.range' 1 (l.foldr max 0)).map fun j => crimColDel l j)\n\n-- Normal-play losing positions; fuel `l.sum` (number of cells) suffices since\n-- every move removes at least one cell.\ndef crimLosingAux : ℕ → List ℕ → Prop\n  | 0, _ => True\n  | n + 1, l => ∀ m ∈ crimFollowers l, ¬ crimLosingAux n m\n\ndef crimLosing (l : List ℕ) : Prop := crimLosingAux l.sum l\n\n-- A partition: positive parts in nonincreasing order.\ndef IsPartitionList (l : List ℕ) : Prop :=\n  l.Pairwise (fun x y => y ≤ x) ∧ ∀ x ∈ l, 0 < x\n\n-- The hook [c, 1^{r-1}] (r ≥ 1 rows, first row of length c ≥ 1).\ndef hookList (c r : ℕ) : List ℕ := c :: List.replicate (r - 1) 1\n\n-- The stack of μ = [μ₁,…,μ_k] inside the hook [c,1^{r-1}] (proof of Cor. 6):\n-- [c, 1+μ₁, …, 1+μ_k, 1^{r-k-1}], defined when k ≤ r-1 and μ₁+1 ≤ c.\ndef stackList (c r : ℕ) (μ : List ℕ) : List ℕ :=\n  c :: (μ.map (fun x => x + 1) ++ List.replicate (r - 1 - μ.length) 1)\n\n-- Open (Conjecture 8 of BGK in general, without the four-row/column bound):\n-- stacking a losing partition inside a losing hook gives a losing partition.\ndef wishpool_target_prop : Prop :=\n  ∀ c r : ℕ, ∀ μ : List ℕ, 1 ≤ c → 1 ≤ r → IsPartitionList μ →\n    μ.length + 1 ≤ r → (∀ x ∈ μ, x + 1 ≤ c) →\n    crimLosing (hookList c r) → crimLosing μ →\n    crimLosing (stackList c r μ)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc52e1406dd64b9459505dd6c03e58c6503f5817",
+  "reading": {
+    "en": {
+      "contribution": "Known: true when the stack has at most four rows or columns. Open: the general case.",
+      "credit": "Conjecture 8 of Bašić–Gottlieb–Krnc (2026); the case of stacks with at most four rows or columns is proved in this note by Haobo Ma and Wenlin Zhang.",
+      "motivation": "A general proof would make the row-removal winning-move argument of BGK Observation 2 unconditional.",
+      "statement": "CRIM, $\\mathcal P$, hooks $[c,1^{r-1}]$ and stacks $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ as in the hook-stacking result. Open question: for all $c,r\\ge1$ and partitions $\\mu$ with $k\\le r-1$ and $\\mu_1+1\\le c$, if $[c,1^{r-1}]\\in\\mathcal P$ and $\\mu\\in\\mathcal P$, is the stack always in $\\mathcal P$, with no bound on rows or columns?",
+      "title": "Open: stacking losing partitions in losing hooks (BGK Conjecture 8)"
+    },
+    "zh": {
+      "contribution": "已知：叠加分拆至多四行或四列时成立。未解决：一般情形。",
+      "credit": "Bašić–Gottlieb–Krnc (2026) 的猜想8；至多四行或四列的叠加情形已由本文作者 Haobo Ma 与 Wenlin Zhang 证明。",
+      "motivation": "一般性证明将使 BGK 观察2中的删行必胜着法论证不再依赖假设。",
+      "statement": "CRIM、$\\mathcal P$、钩形 $[c,1^{r-1}]$ 与叠加 $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ 同钩形叠加结果。开放问题：对所有 $c,r\\ge1$ 及满足 $k\\le r-1$、$\\mu_1+1\\le c$ 的分拆 $\\mu$，若 $[c,1^{r-1}]\\in\\mathcal P$ 且 $\\mu\\in\\mathcal P$，叠加分拆是否总属于 $\\mathcal P$（行列数无上界）？",
+      "title": "未解决：必败分拆叠入必败钩形（BGK 猜想8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-012758-926C-OpenStackingLosingPartitionsInLosingHooksBGKConjecture8",
+  "review_scope": {
+    "boundary_cases": "Empty $\\mu$ gives the hook itself.",
+    "correspondence": {
+      "conclusion": "Open: is the stack $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ always in $\\mathcal P$?",
+      "correspondence": "The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+      "definitions": "Hook and stack as in c5; CRIM and $\\mathcal P$ as in c1.",
+      "hypotheses": "$[c,1^{r-1}]\\in\\mathcal P$, $\\mu\\in\\mathcal P$, $\\mu$ fits inside the hook; no size bound.",
+      "reviewer": "site-review-WlAiiVjqIyt-Qh-AMdC23MVQA_WOQit1JmgLSZP6BoI",
+      "scope": "Original curated target direct-0d1424cd3916abb931113ac1 / open-question only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "CRIM, $\\mathcal P$, hooks $[c,1^{r-1}]$ and stacks $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ as in the hook-stacking result. Open question: for all $c,r\\ge1$ and partitions $\\mu$ with $k\\le r-1$ and $\\mu_1+1\\le c$, if $[c,1^{r-1}]\\in\\mathcal P$ and $\\mu\\in\\mathcal P$, is the stack always in $\\mathcal P$, with no bound on rows or columns?"
+    },
+    "dependencies": "c5 settles stacks with at most four rows or columns.",
+    "domains": "$c,r\\ge1$; $\\mu$ any partition.",
+    "nonvacuity": "Same instance as c5: hook $[3,1,1]$, $\\mu=[2,2]$.",
+    "preparer": "site-publication-bc52e1406dd64b9459505dd6c03e58c6503f5817",
+    "reviewer": "site-review-WlAiiVjqIyt-Qh-AMdC23MVQA_WOQit1JmgLSZP6BoI",
+    "source_sha256": "f08ee9f34da609205d465d0a4b8f4364a654397ffa1b1683e35aef4cfaf4bcc2",
+    "target_digest": "3d3bad99b616805c8803936ef943a89830e104c0f8958c793eb46c228116bc8e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 408–409, 319–320",
+    "path": "README.md",
+    "prior_credit": "Conjecture 8 of Bašić–Gottlieb–Krnc (2026); the case of stacks with at most four rows or columns is proved in this note by Haobo Ma and Wenlin Zhang.",
+    "revision": "bc52e1406dd64b9459505dd6c03e58c6503f5817",
+    "sha256": "f08ee9f34da609205d465d0a4b8f4364a654397ffa1b1683e35aef4cfaf4bcc2"
+  },
+  "source_digest": "f08ee9f34da609205d465d0a4b8f4364a654397ffa1b1683e35aef4cfaf4bcc2",
+  "sources": {
+    "README.md": {
+      "sha256": "f08ee9f34da609205d465d0a4b8f4364a654397ffa1b1683e35aef4cfaf4bcc2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- CRIM (note.tex, Section 1): a position is a partition, encoded as a list of\n-- positive parts in nonincreasing order. A move deletes one row (a part) or one\n-- column of the Young diagram and joins the remaining pieces.\n\n-- Deletion of column `j` (1-indexed): every row of length at least `j` loses\n-- one cell; rows that become empty are discarded.\ndef crimColDel (l : List ℕ) (j : ℕ) : List ℕ :=\n  (l.map fun x => if j ≤ x then x - 1 else x).filter (fun x => x ≠ 0)\n\n-- All followers: delete any row, or delete any column `1 ≤ j ≤ λ₁`.\ndef crimFollowers (l : List ℕ) : List (List ℕ) :=\n  ((List.range l.length).map fun i => l.eraseIdx i) ++\n  ((List.range' 1 (l.foldr max 0)).map fun j => crimColDel l j)\n\n-- Normal-play losing positions; fuel `l.sum` (number of cells) suffices since\n-- every move removes at least one cell.\ndef crimLosingAux : ℕ → List ℕ → Prop\n  | 0, _ => True\n  | n + 1, l => ∀ m ∈ crimFollowers l, ¬ crimLosingAux n m\n\ndef crimLosing (l : List ℕ) : Prop := crimLosingAux l.sum l\n\n-- A partition: positive parts in nonincreasing order.\ndef IsPartitionList (l : List ℕ) : Prop :=\n  l.Pairwise (fun x y => y ≤ x) ∧ ∀ x ∈ l, 0 < x\n\n-- The hook [c, 1^{r-1}] (r ≥ 1 rows, first row of length c ≥ 1).\ndef hookList (c r : ℕ) : List ℕ := c :: List.replicate (r - 1) 1\n\n-- The stack of μ = [μ₁,…,μ_k] inside the hook [c,1^{r-1}] (proof of Cor. 6):\n-- [c, 1+μ₁, …, 1+μ_k, 1^{r-k-1}], defined when k ≤ r-1 and μ₁+1 ≤ c.\ndef stackList (c r : ℕ) (μ : List ℕ) : List ℕ :=\n  c :: (μ.map (fun x => x + 1) ++ List.replicate (r - 1 - μ.length) 1)\n\n-- Open (Conjecture 8 of BGK in general, without the four-row/column bound):\n-- stacking a losing partition inside a losing hook gives a losing partition.\ndef wishpool_target_prop : Prop :=\n  ∀ c r : ℕ, ∀ μ : List ℕ, 1 ≤ c → 1 ≤ r → IsPartitionList μ →\n    μ.length + 1 ≤ r → (∀ x ∈ μ, x + 1 ≤ c) →\n    crimLosing (hookList c r) → crimLosing μ →\n    crimLosing (stackList c r μ)\n",
+    "state": "preparing",
+    "target_digest": "3d3bad99b616805c8803936ef943a89830e104c0f8958c793eb46c228116bc8e"
+  },
+  "target_id": "proposition"
+}

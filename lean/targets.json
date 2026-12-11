@@ -24,6 +24,30 @@
           "value": "一般性证明将使 BGK 观察2中的删行必胜着法论证不再依赖假设。\n\n已知：叠加分拆至多四行或四列时成立。未解决：一般情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty $\\mu$ gives the hook itself.",
+        "correspondence": {
+          "conclusion": "Open: is the stack $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ always in $\\mathcal P$?",
+          "correspondence": "The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+          "definitions": "Hook and stack as in c5; CRIM and $\\mathcal P$ as in c1.",
+          "hypotheses": "$[c,1^{r-1}]\\in\\mathcal P$, $\\mu\\in\\mathcal P$, $\\mu$ fits inside the hook; no size bound.",
+          "reviewer": "site-review-WlAiiVjqIyt-Qh-AMdC23MVQA_WOQit1JmgLSZP6BoI",
+          "scope": "Original curated target direct-0d1424cd3916abb931113ac1 / open-question only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "CRIM, $\\mathcal P$, hooks $[c,1^{r-1}]$ and stacks $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ as in the hook-stacking result. Open question: for all $c,r\\ge1$ and partitions $\\mu$ with $k\\le r-1$ and $\\mu_1+1\\le c$, if $[c,1^{r-1}]\\in\\mathcal P$ and $\\mu\\in\\mathcal P$, is the stack always in $\\mathcal P$, with no bound on rows or columns?"
+        },
+        "dependencies": "c5 settles stacks with at most four rows or columns.",
+        "domains": "$c,r\\ge1$; $\\mu$ any partition.",
+        "evidence": {
+          "audit_sha256": "5f15ec2e682d407eb197199ab6c95d09a874f3788da14406448bd7a76efec1e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2ff88679be733e6cad43825aca6ae7f805716a2ba30983bcb30cc784946496f"
+        },
+        "nonvacuity": "Same instance as c5: hook $[3,1,1]$, $\\mu=[2,2]$.",
+        "preparer": "site-publication-bc52e1406dd64b9459505dd6c03e58c6503f5817",
+        "reviewer": "site-review-WlAiiVjqIyt-Qh-AMdC23MVQA_WOQit1JmgLSZP6BoI",
+        "source_sha256": "f08ee9f34da609205d465d0a4b8f4364a654397ffa1b1683e35aef4cfaf4bcc2",
+        "target_digest": "3d3bad99b616805c8803936ef943a89830e104c0f8958c793eb46c228116bc8e"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "bc52e1406dd64b9459505dd6c03e58c6503f5817",
         "sha256": "f08ee9f34da609205d465d0a4b8f4364a654397ffa1b1683e35aef4cfaf4bcc2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3d3bad99b616805c8803936ef943a89830e104c0f8958c793eb46c228116bc8e"
     }
   }

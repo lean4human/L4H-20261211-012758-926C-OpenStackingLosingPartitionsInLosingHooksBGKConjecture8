@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty $\\mu$ gives the hook itself.\n\nRetained upstream correspondence argument: The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+      "clause": "curated-target",
+      "conclusion": "Open: is the stack $[c,1+\\mu_1,\\ldots,1+\\mu_k,1^{r-k-1}]$ always in $\\mathcal P$?\n\nRetained upstream correspondence argument: The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+      "definitions": "Hook and stack as in c5; CRIM and $\\mathcal P$ as in c1.\n\nRetained upstream correspondence argument: The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+      "dependencies": "c5 settles stacks with at most four rows or columns.\n\nRetained upstream correspondence argument: The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+      "hypotheses": "$[c,1^{r-1}]\\in\\mathcal P$, $\\mu\\in\\mathcal P$, $\\mu$ fits inside the hook; no size bound.\n\nRetained upstream correspondence argument: The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+      "nonvacuity": "Same instance as c5: hook $[3,1,1]$, $\\mu=[2,2]$.\n\nRetained upstream correspondence argument: The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+      "quantifiers": "For all $c,r\\ge1$ and partitions $\\mu$ with $k\\le r-1$, $\\mu_1+1\\le c$.\n\nRetained upstream correspondence argument: The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+      "scope_and_credit": "Original curated target direct-0d1424cd3916abb931113ac1 / open-question only. Source classification and authors retained. No formal proof or new authorship is asserted. Conjecture 8 of Bašić–Gottlieb–Krnc (2026); the case of stacks with at most four rows or columns is proved in this note by Haobo Ma and Wenlin Zhang.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2ff88679be733e6cad43825aca6ae7f805716a2ba30983bcb30cc784946496f",
+  "repository": "lean4human/L4H-20261211-012758-926C-OpenStackingLosingPartitionsInLosingHooksBGKConjecture8",
+  "reviewer_operation": "site-review-WlAiiVjqIyt-Qh-AMdC23MVQA_WOQit1JmgLSZP6BoI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reused the existing Mathesis independent curation audit verbatim; no fresh model review. Catalog a5d7b4a0a28c56aee7abe9718c0592b520604d85 prepared-batch/crim-question-one-four-parts.json, original source ebb8d878f26fac0d4a114ebdbdd2c4696af76e63 at quote_1: bytes 19243..19379 sha256 a9ee06874c103ef54c461f6f8fa7f93e7cd5edc2f5c5ab40ddc85730456b866f; quote_2: bytes 14573..14647 sha256 d8794fd89c09f723cdb67f8a4268dbaace3ef266cc67c15a166d7f4c3ce08831, Target 3d3bad99b616805c8803936ef943a89830e104c0f8958c793eb46c228116bc8e. Upstream audit b38683737b8238ee1a609344c48eeda9ec470bd8b6f000a16487b4c10febd8a1. Source and Target bytes and bilingual statements match the receiver frozen version. Existing audit argument: The coverage table says Conjecture 8 is 'Proved for resulting stacks with at most four rows or columns; general statements not covered', so the general statement is genuinely left open. The Lean is c5 without `r ≤ 4 ∨ c ≤ 4`, using the same stack form that the note uses to state Conjecture 8.",
+  "source_digest": "f08ee9f34da609205d465d0a4b8f4364a654397ffa1b1683e35aef4cfaf4bcc2",
+  "target_id": "proposition"
+}
